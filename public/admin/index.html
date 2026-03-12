@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Zentro Shopping</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 25px;
+            z-index: 100;
+        }
+        
+        .sidebar-logo {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            display: block;
+        }
+        
+        .sidebar-logo span {
+            color: #e94560;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #e94560;
+            color: #fff;
+        }
+        
+        .sidebar-menu a i {
+            width: 20px;
+        }
+        
+        .sidebar-logout {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            right: 25px;
+        }
+        
+        .sidebar-logout a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .sidebar-logout a:hover {
+            background: #dc3545;
+            color: #fff;
+            border-color: #dc3545;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .admin-header h1 {
+            font-size: 28px;
+            color: #1a1a2e;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-user-info {
+            text-align: right;
+        }
+        
+        .admin-user-name {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .admin-user-role {
+            font-size: 13px;
+            color: #6c757d;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .stat-card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card-icon.blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .stat-card-icon.green {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .stat-card-icon.red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .stat-card-icon.orange {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .stat-card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .content-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .content-card-header h2 {
+            font-size: 20px;
+            color: #1a1a2e;
+        }
+        
+        .content-card-header a {
+            color: #e94560;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .data-table th {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        
+        .data-table td {
+            color: #1a1a2e;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-badge.processing {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .status-badge.shipped {
+            background: #e0e7ff;
+            color: #4f46e5;
+        }
+        
+        .status-badge.delivered {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .status-badge.cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        /* Actions */
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.view {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .action-btn.edit {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .action-btn.delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: #e94560;
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background: #d63850;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: #fff;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #fff;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Tabs */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert.success {
+            background: #d1fae5;
+            color: #059669;
+            display: block;
+        }
+        
+        .alert.error {
+            background: #fee2e2;
+            color: #dc2626;
+            display: block;
+        }
+        
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                display: none;
+            }
+            
+            .admin-main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <a href="index.html" class="sidebar-logo">Zen<span>tro</span></a>
+        
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" data-tab="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#" data-tab="orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li><a href="#" data-tab="products"><i class="fas fa-box"></i> Products</a></li>
+            <li><a href="#" data-tab="users"><i class="fas fa-users"></i> Users</a></li>
+            <li><a href="#" data-tab="analytics"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+        </ul>
+        
+        <div class="sidebar-logout">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-header">
+            <h1>Dashboard</h1>
+            <div class="admin-user">
+                <div class="admin-user-info">
+                    <div class="admin-user-name" id="adminName">Admin</div>
+                    <div class="admin-user-role">Administrator</div>
+                </div>
+                <div style="width: 45px; height: 45px; background: #e94560; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px;">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Tab -->
+        <div class="tab-content active" id="dashboardTab">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon blue">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-card-value" id="totalOrders">0</div>
+                    <div class="stat-card-label">Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon green">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-card-value" id="totalRevenue">₹0</div>
+                    <div class="stat-card-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon orange">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-card-value" id="totalProducts">0</div>
+                    <div class="stat-card-label">Total Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon red">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-card-value" id="totalUsers">0</div>
+                    <div class="stat-card-label">Total Users</div>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2>Recent Orders</h2>
+                        <a href="#" onclick="switchTab('orders')">View All</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders">
+                            <tr><td colspan="5">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="switchTab('products'); openProductModal()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%;" onclick="switchTab('orders')">
+                        <i class="fas fa-eye"></i> View Orders
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Orders Tab -->
+        <div class="tab-content" id="ordersTab">
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2>All Orders</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allOrders">
+                        <tr><td colspan="7">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Products Tab -->
+        <div class="tab-content" id="productsTab">
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2>Products</h2>
+                    <button class="btn btn-primary" onclick="openProductModal()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allProducts">
+                        <tr><td colspan="7">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Users Tab -->
+        <div class="tab-content" id="usersTab">
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2>All Users</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allUsers">
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Analytics Tab -->
+        <div class="tab-content" id="analyticsTab">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon blue">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-card-value" id="avgOrderValue">₹0</div>
+                    <div class="stat-card-label">Avg Order Value</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-card-value" id="completedOrders">0</div>
+                    <div class="stat-card-label">Completed Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-card-value" id="pendingOrders">0</div>
+                    <div class="stat-card-label">Pending Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon red">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-card-value" id="cancelledOrders">0</div>
+                    <div class="stat-card-label">Cancelled Orders</div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Add Product</h2>
+                <button class="modal-close" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert" id="productAlert"></div>
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Product Name *</label>
+                            <input type="text" class="form-input" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" id="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="jewellery">Jewellery</option>
+                                <option value="gym-bags">Gym Bags</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-textarea" id="productDescription" required></textarea>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Price (₹) *</label>
+                            <input type="number" class="form-input" id="productPrice" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Original Price (₹)</label>
+                            <input type="number" class="form-input" id="productOriginalPrice" min="0">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Stock *</label>
+                            <input type="number" class="form-input" id="productStock" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Badge</label>
+                            <select class="form-select" id="productBadge">
+                                <option value="">None</option>
+                                <option value="best-seller">Best Seller</option>
+                                <option value="new">New</option>
+                                <option value="sale">Sale</option>
+                                <option value="popular">Popular</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Image URL</label>
+                        <input type="url" class="form-input" id="productImage" placeholder="https://...">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveProduct()">
+                    <i class="fas fa-save"></i> Save Product
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let currentTab = 'dashboard';
+        
+        // Check auth
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('zentroUser'));
+            const token = localStorage.getItem('zentroToken');
+            
+            if (!user || user.role !== 'admin' || !token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            document.getElementById('adminName').textContent = user.name;
+            
+            // Tab navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tab = link.dataset.tab;
+                    switchTab(tab);
+                });
+            });
+            
+            loadDashboard();
+        });
+        
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update menu
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.tab === tab) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(`${tab}Tab`).classList.add('active');
+            
+            // Load data
+            if (tab === 'dashboard') loadDashboard();
+            else if (tab === 'orders') loadOrders();
+            else if (tab === 'products') loadProducts();
+            else if (tab === 'users') loadUsers();
+            else if (tab === 'analytics') loadAnalytics();
+        }
+        
+        async function loadDashboard() {
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                // Load stats
+                const [ordersRes, productsRes, usersRes] = await Promise.all([
+                    fetch(`${API_BASE}/orders?limit=100`, { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch(`${API_BASE}/products?limit=1000`, { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch(`${API_BASE}/auth/users`, { headers: { 'Authorization': `Bearer ${token}` } })
+                ]);
+                
+                const ordersData = await ordersRes.json();
+                const orders = ordersData.orders || [];
+                const products = (await productsRes.json()).products || [];
+                const usersData = await usersRes.json();
+                const users = usersData.users || [];
+                
+                document.getElementById('totalOrders').textContent = orders.length;
+                document.getElementById('totalProducts').textContent = products.length;
+                document.getElementById('totalUsers').textContent = users.length;
+                document.getElementById('totalRevenue').textContent = '₹' + orders.reduce((s, o) => s + o.total, 0).toLocaleString('en-IN');
+                
+                // Recent orders
+                const recentOrders = orders.slice(0, 5);
+                document.getElementById('recentOrders').innerHTML = recentOrders.map(order => `
+                    <tr>
+                        <td>#${order.invoiceNumber}</td>
+                        <td>${order.shippingAddress?.fullName || 'N/A'}</td>
+                        <td>₹${order.total.toLocaleString('en-IN')}</td>
+                        <td><span class="status-badge ${order.orderStatus}">${order.orderStatus}</span></td>
+                        <td>
+                            <button class="action-btn view" onclick="viewOrder('${order._id}')"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit" onclick="updateOrderStatus('${order._id}')"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+        
+        async function loadOrders() {
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                const response = await fetch(`${API_BASE}/orders?limit=100`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                const orders = data.orders || [];
+                
+                document.getElementById('allOrders').innerHTML = orders.map(order => `
+                    <tr>
+                        <td>#${order.invoiceNumber}</td>
+                        <td>${order.shippingAddress?.fullName || 'N/A'}</td>
+                        <td>${order.orderItems?.length || 0}</td>
+                        <td>₹${order.total.toLocaleString('en-IN')}</td>
+                        <td><span class="status-badge ${order.orderStatus}">${order.orderStatus}</span></td>
+                        <td>${new Date(order.createdAt).toLocaleDateString('en-IN')}</td>
+                        <td>
+                            <button class="action-btn view" onclick="viewOrder('${order._id}')"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit" onclick="updateOrderStatus('${order._id}')"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+        
+        async function loadProducts() {
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                const response = await fetch(`${API_BASE}/products?limit=100`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                const products = data.products || [];
+                
+                document.getElementById('allProducts').innerHTML = products.map(product => `
+                    <tr>
+                        <td><img src="${product.images?.[0] || 'https://via.placeholder.com/40'}" alt="" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;"></td>
+                        <td>${product.name}</td>
+                        <td>${product.category}</td>
+                        <td>₹${product.price.toLocaleString('en-IN')}</td>
+                        <td>${product.stock}</td>
+                        <td><span class="status-badge ${product.isActive ? 'delivered' : 'cancelled'}">${product.isActive ? 'Active' : 'Inactive'}</span></td>
+                        <td>
+                            <button class="action-btn edit" onclick="editProduct('${product._id}')"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete" onclick="deleteProduct('${product._id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+        
+        async function loadUsers() {
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch users');
+                }
+                
+                const data = await response.json();
+                const users = data.users || [];
+                
+                document.getElementById('allUsers').innerHTML = users.length > 0 ? users.map(user => `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.phone || 'N/A'}</td>
+                        <td><span class="status-badge ${user.role === 'admin' ? 'delivered' : 'pending'}">${user.role}</span></td>
+                        <td>${new Date(user.createdAt).toLocaleDateString('en-IN')}</td>
+                    </tr>
+                `).join('') : '<tr><td colspan="5">No users found</td></tr>';
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('allUsers').innerHTML = '<tr><td colspan="5">Error loading users</td></tr>';
+            }
+        }
+        
+        async function loadAnalytics() {
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                const response = await fetch(`${API_BASE}/orders/meta/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const stats = await response.json().catch(() => ({}));
+                
+                document.getElementById('avgOrderValue').textContent = '₹' + Math.round(stats.averageOrderValue || 0).toLocaleString('en-IN');
+                document.getElementById('completedOrders').textContent = stats.deliveredOrders || 0;
+                document.getElementById('pendingOrders').textContent = stats.pendingOrders || 0;
+                document.getElementById('cancelledOrders').textContent = stats.cancelledOrders || 0;
+                
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+            }
+        }
+        
+        // Product Modal
+        function openProductModal(productId = null) {
+            document.getElementById('productModal').classList.add('active');
+            document.getElementById('productModalTitle').textContent = productId ? 'Edit Product' : 'Add Product';
+            document.getElementById('productAlert').style.display = 'none';
+            
+            if (!productId) {
+                document.getElementById('productForm').reset();
+                document.getElementById('productId').value = '';
+            }
+        }
+        
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+        
+        async function saveProduct() {
+            const token = localStorage.getItem('zentroToken');
+            const productId = document.getElementById('productId').value;
+            
+            const productData = {
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                description: document.getElementById('productDescription').value,
+                price: Number(document.getElementById('productPrice').value),
+                originalPrice: Number(document.getElementById('productOriginalPrice').value) || 0,
+                stock: Number(document.getElementById('productStock').value),
+                badge: document.getElementById('productBadge').value || null,
+                images: [document.getElementById('productImage').value || 'https://via.placeholder.com/300']
+            };
+            
+            const alert = document.getElementById('productAlert');
+            
+            try {
+                const url = productId ? `${API_BASE}/products/${productId}` : `${API_BASE}/products`;
+                const method = productId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(productData)
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to save product');
+                }
+                
+                alert.className = 'alert success';
+                alert.textContent = 'Product saved successfully!';
+                
+                setTimeout(() => {
+                    closeProductModal();
+                    loadProducts();
+                }, 1000);
+                
+            } catch (error) {
+                alert.className = 'alert error';
+                alert.textContent = error.message;
+            }
+        }
+        
+        async function editProduct(productId) {
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                const response = await fetch(`${API_BASE}/products/${productId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const product = await response.json();
+                
+                document.getElementById('productId').value = product._id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productOriginalPrice').value = product.originalPrice;
+                document.getElementById('productStock').value = product.stock;
+                document.getElementById('productBadge').value = product.badge || '';
+                document.getElementById('productImage').value = product.images?.[0] || '';
+                
+                openProductModal(product._id);
+                
+            } catch (error) {
+                console.error('Error loading product:', error);
+            }
+        }
+        
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            
+            const token = localStorage.getItem('zentroToken');
+            
+            try {
+                const response = await fetch(`${API_BASE}/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!response.ok) throw new Error('Failed to delete');
+                
+                alert('Product deleted successfully!');
+                loadProducts();
+                
+            } catch (error) {
+                alert('Error deleting product: ' + error.message);
+            }
+        }
+        
+        function viewOrder(orderId) {
+            alert('Order details for: ' + orderId);
+        }
+        
+        function updateOrderStatus(orderId) {
+            const status = prompt('Enter new status (pending, processing, shipped, delivered, cancelled):');
+            if (!status) return;
+            
+            const token = localStorage.getItem('zentroToken');
+            
+            fetch(`${API_BASE}/orders/${orderId}/status`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ orderStatus: status })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Order status updated!');
+                loadOrders();
+            })
+            .catch(err => {
+                alert('Error updating status');
+            });
+        }
+        
+        function logout() {
+            localStorage.removeItem('zentroUser');
+            localStorage.removeItem('zentroToken');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>
+
